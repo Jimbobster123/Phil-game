@@ -367,7 +367,7 @@ function resetCurrentLevel() {
 }
 
 function handleMouseDown(event) {
-  if (!gameStarted || popupOpen || !player || !isPlayerReady()) return;
+  if (!gameStarted || popupOpen || !player || !canStartLaunch()) return;
 
   const mouse = getCanvasPoint(event);
   const distance = Matter.Vector.magnitude(Matter.Vector.sub(mouse, player.position));
@@ -419,8 +419,16 @@ function capVector(vector, maxLength) {
   return Matter.Vector.mult(Matter.Vector.normalise(vector), maxLength);
 }
 
+function canStartLaunch() {
+  return isPlayerReady() || isPlayerFalling();
+}
+
 function isPlayerReady() {
   return player.speed < 1.05 && player.angularSpeed < 0.08;
+}
+
+function isPlayerFalling() {
+  return player.velocity.y > 0.8;
 }
 
 function hasPowerBoost() {
