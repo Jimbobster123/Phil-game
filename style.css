@@ -1,0 +1,396 @@
+:root {
+  --navy: #071624;
+  --navy-2: #0d2236;
+  --panel: #102b44;
+  --text: #f7fbff;
+  --muted: #b9c7d4;
+  --line: rgba(255, 255, 255, 0.18);
+  --accent: #7ee7d2;
+  --accent-2: #f2c94c;
+  --button: #e8f3ff;
+  --button-text: #081523;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(126, 231, 210, 0.12), transparent 30%),
+    linear-gradient(180deg, var(--navy), #04101c 70%);
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+.page-shell {
+  width: min(1100px, calc(100vw - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.home-screen,
+.level-select-screen,
+.final-screen {
+  min-height: min(760px, calc(100vh - 56px));
+  display: grid;
+  place-items: center;
+}
+
+.home-content,
+.final-content {
+  width: min(760px, 100%);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.intro,
+.controls-copy,
+.final-content p {
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.intro {
+  margin: 22px auto 0;
+  max-width: 640px;
+}
+
+.controls-copy {
+  max-width: 720px;
+  margin: 16px auto 28px;
+  color: var(--text);
+}
+
+.home-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 44px;
+  padding: 0 20px;
+}
+
+.primary-button {
+  color: var(--button-text);
+  background: var(--button);
+  box-shadow: 0 10px 28px rgba(126, 231, 210, 0.16);
+}
+
+.primary-button:hover {
+  background: #ffffff;
+}
+
+.secondary-button {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line);
+}
+
+.secondary-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.game-screen {
+  align-self: flex-start;
+}
+
+.level-select-screen {
+  align-self: center;
+}
+
+.menu-header {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.menu-header h1 {
+  font-size: clamp(2rem, 5vw, 4.1rem);
+}
+
+.level-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.level-card {
+  min-height: 132px;
+  padding: 16px;
+  text-align: left;
+  color: var(--text);
+  background: rgba(16, 43, 68, 0.9);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.level-card:hover {
+  background: rgba(25, 62, 94, 0.96);
+}
+
+.level-card span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.level-card strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.04rem;
+  line-height: 1.25;
+}
+
+.level-card em {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-style: normal;
+  line-height: 1.35;
+}
+
+.level-card.power-level {
+  border-color: rgba(242, 201, 76, 0.7);
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 16px;
+  background: rgba(16, 43, 68, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.hud-label {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hud h2 {
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  letter-spacing: 0;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.power-badge {
+  min-height: 38px;
+  padding: 9px 12px;
+  display: grid;
+  place-items: center;
+  color: #071624;
+  background: #f2c94c;
+  border-radius: 8px;
+  font-weight: 900;
+  box-shadow: 0 0 22px rgba(242, 201, 76, 0.32);
+}
+
+.shots-box {
+  min-width: 84px;
+  padding: 8px 12px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.shots-box span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.shots-box strong {
+  display: block;
+  font-size: 1.45rem;
+}
+
+.question-text {
+  margin: 14px 2px 12px;
+  color: var(--text);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.power-note {
+  margin: -2px 0 12px;
+  padding: 10px 12px;
+  color: #071624;
+  background: #f2c94c;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+#game-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--navy-2);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+}
+
+#game-container canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.play-instructions {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(3, 10, 18, 0.78);
+}
+
+.modal-card {
+  width: min(640px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  padding: 26px;
+  background: #f7fbff;
+  color: #102033;
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.modal-card .eyebrow {
+  color: #147c6d;
+}
+
+.modal-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.7rem;
+  letter-spacing: 0;
+}
+
+.modal-card h3 {
+  margin: 0 0 16px;
+  color: #23425f;
+  font-size: 1.05rem;
+}
+
+.modal-card p {
+  line-height: 1.58;
+}
+
+.modal-card .primary-button {
+  margin-top: 8px;
+  color: #071624;
+  background: #7ee7d2;
+}
+
+.modal-shots {
+  color: #23425f;
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    width: min(100vw - 18px, 1100px);
+    padding: 9px 0;
+  }
+
+  .hud {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hud-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .menu-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .menu-header .secondary-button {
+    width: 100%;
+  }
+
+  .secondary-button {
+    flex: 1;
+  }
+}

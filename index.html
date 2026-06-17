@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Examined Life: Ten Questions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section id="home-screen" class="screen home-screen">
+      <div class="home-content">
+        <p class="eyebrow">A philosophy physics game</p>
+        <h1>The Examined Life:<br>Ten Questions</h1>
+        <p class="intro">
+          Launch Seeker through ten reflective levels. Reach each glowing Truth Orb
+          to unlock a philosopher connection and a personal answer.
+        </p>
+        <p class="controls-copy">
+          Click and drag from the Seeker, then release to launch. Reach the glowing Truth Orb in as few shots as possible.
+        </p>
+        <div class="home-actions">
+          <button id="start-button" class="primary-button">Start Game</button>
+          <button id="level-menu-button" class="secondary-button">Level Select</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="level-select-screen" class="screen level-select-screen hidden">
+      <div class="menu-header">
+        <div>
+          <p class="eyebrow">Choose a question</p>
+          <h1>Level Select</h1>
+        </div>
+        <button id="back-home-button" class="secondary-button">Back</button>
+      </div>
+      <div id="level-grid" class="level-grid"></div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden">
+      <header class="hud">
+        <div>
+          <p class="hud-label">Current Question</p>
+          <h2 id="level-title">Question 1: What Is Truth?</h2>
+        </div>
+        <div class="hud-actions">
+          <div id="power-badge" class="power-badge hidden">Power x3</div>
+          <div class="shots-box">
+            <span>Shots</span>
+            <strong id="shot-count">0</strong>
+          </div>
+          <button id="menu-button" class="secondary-button">Menu</button>
+          <button id="reset-button" class="secondary-button">Reset Level</button>
+        </div>
+      </header>
+
+      <p id="level-question" class="question-text"></p>
+      <p id="power-note" class="power-note hidden">Power-up unlocked: Seeker now launches 3x farther.</p>
+      <div id="game-container" aria-label="The Examined Life game area"></div>
+      <p class="play-instructions">
+        Click and drag from the Seeker, then release to launch. Reach the glowing Truth Orb in as few shots as possible.
+      </p>
+    </section>
+
+    <section id="final-screen" class="screen final-screen hidden">
+      <div class="final-content">
+        <p class="eyebrow">Final Thesis</p>
+        <h1>My Philosophy</h1>
+        <p>
+          My philosophy of life is that we are here to seek truth, love others,
+          discipline ourselves, and grow closer to God. The good life is not
+          simply a life of comfort, popularity, or success. It is a life of
+          becoming. Through reason, faith, service, and self-mastery, I believe
+          we become better people and find lasting purpose.
+        </p>
+        <button id="play-again-button" class="primary-button">Play Again</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="level-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <p class="eyebrow">Reflection Unlocked</p>
+      <h2 id="modal-title"></h2>
+      <h3 id="modal-question"></h3>
+      <p><strong>Philosophers:</strong> <span id="modal-philosophers"></span></p>
+      <p id="modal-reflection"></p>
+      <p class="modal-shots">Shots used: <strong id="modal-shots"></strong></p>
+      <button id="next-level-button" class="primary-button">Next Level</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
